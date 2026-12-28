@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>机器视觉学习清单</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --card2: #263449;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent2: #818cf8;
+    --green: #34d399;
+    --amber: #fbbf24;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 24px 16px 80px;
+  }
+  .container { max-width: 960px; margin: 0 auto; }
+  header {
+    text-align: center;
+    margin-bottom: 28px;
+  }
+  header h1 {
+    font-size: 2rem;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 8px;
+  }
+  header p { color: var(--muted); }
+  .progress-wrap {
+    position: sticky;
+    top: 12px;
+    background: var(--card);
+    border: 1px solid rgba(148,163,184,.2);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 24px;
+    box-shadow: 0 8px 24px rgba(0,0,0,.3);
+    z-index: 10;
+  }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: .9rem;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .progress-label b { color: var(--text); }
+  .bar {
+    height: 10px;
+    background: var(--card2);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent), var(--green));
+    border-radius: 99px;
+    transition: width .3s ease;
+  }
+  .reset-btn {
+    float: right;
+    background: transparent;
+    border: 1px solid rgba(148,163,184,.35);
+    color: var(--muted);
+    padding: 4px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: .8rem;
+  }
+  .reset-btn:hover { color: var(--text); border-color: var(--muted); }
+  section { margin-bottom: 28px; }
+  section h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.25rem;
+    margin-bottom: 4px;
+  }
+  section .icon { font-size: 1.4rem; }
+  section .desc { color: var(--muted); font-size: .88rem; margin-bottom: 12px; }
+  .card {
+    background: var(--card);
+    border: 1px solid rgba(148,163,184,.15);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 13px 16px;
+    border-bottom: 1px solid rgba(148,163,184,.12);
+    cursor: pointer;
+    transition: background .15s;
+  }
+  .item:last-child { border-bottom: none; }
+  .item:hover { background: var(--card2); }
+  .item input[type="checkbox"] {
+    margin-top: 3px;
+    width: 18px;
+    height: 18px;
+    accent-color: var(--green);
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .item .text { flex: 1; }
+  .item .name { font-weight: 500; }
+  .item .why { color: var(--muted); font-size: .82rem; }
+  .item.done .name { text-decoration: line-through; color: var(--muted); }
+  .tag {
+    display: inline-block;
+    font-size: .68rem;
+    padding: 2px 8px;
+    border-radius: 99px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .tag.core { background: rgba(52,211,153,.15); color: var(--green); }
+  .tag.adv { background: rgba(251,191,36,.15); color: var(--amber); }
+  .tag.opt { background: rgba(148,163,184,.15); color: var(--muted); }
+  footer { text-align: center; color: var(--muted); font-size: .82rem; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>机器视觉学习清单</h1>
+    <p>从零到工业应用：一条系统的学习路线（点击勾选，进度自动保存）</p>
+  </header>
+
+  <div class="progress-wrap">
+    <div class="progress-label">
+      <span>总进度：<b id="done-count">0</b> / <b id="total-count">0</b></span>
+      <button class="reset-btn" onclick="resetProgress()">重置进度</button>
+    </div>
+    <div class="bar"><div class="bar-fill" id="bar-fill"></div></div>
+  </div>
+
+  <section>
+    <h2><span class="icon">🧠</span> 一、数学与编程基础</h2>
+    <p class="desc">机器视觉的地基，决定你能走多远。</p>
+    <div class="card">
+      <div class="item"><input type="checkbox"><div class="text"><span class="name">线性代数<span class="tag core">核心</span></span><div class="why">矩阵、向量、特征值分解——图像本质是矩阵</div></div></div>
+      <div class="item"><input type="checkbox"><div class="text"><span class="name">微积分<span class="tag core">核心</span></span><div class="why">梯度下降、反向传播、优化理论</div></div></div>
+      <div class="item"><input type="checkbox"><div class="text"><span class="name">概率与统计<span class="tag core">核心</span></span><div class="why">贝叶斯、分布、最大似然——分类器的基础</div></div></div>
+      <div class="item"><input type="checkbox"><div class="text"><span class="name">Python 编程<span class="tag core">核心</span></span><div class="why">NumPy、Pandas、Matplotlib 是必备工具</div></div></div>
+      <div class="item"><input type="checkbox"><div class="text"><span class="name">数值计算与信号处理<span class="tag adv">进阶</span></span><div class="why">傅里叶变换、卷积、滤波</div></div></div>
+      <div class="item"><input type="checkbox"><div class="text"><span class="name">C++（可选）<span class="tag opt">可选</span></span><div class="why">工业部署与性能优化常用</div></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="icon">🖼️</span> 二、图像处理基础</h2>
+    <p class="desc">传统视觉的看家本领，深度学习也离不开它。</p>
+    <div class="card">
+      <div class="item"><input type="checkbox"><div class="text"><span class="name">图像基本操作<span class="tag core">核心</span></span><div class="why">读取、灰度化、颜色空间（RGB/HSV）、几何变换</div></div></div>
+      <div class="item"><input type="checkbox"><div class="text"><span class="name">滤波与去噪<span class="tag core">核心</span></span><div class="why">高斯、中值、均值滤波，Canny 边缘检测</div></div></div>
+      <div class="item"><input type="checkbox"><div class="text"><span class="name">图像增强<span class="tag core">核心</span></span><div class="why">直方图均衡化、对比度、亮度调整</div></div></div>
+      <div class="item"><input type="checkbox"><div class="text"><span class="name">形态学操作<span class="tag core">核心</span></span><div class="why">腐蚀、膨胀、开闭运算——去噪、填洞</div></div></div>
+      <div class="item"><input type="checkbox"><div class="text"><span class="name">特征检测与描述<span class="tag adv">进阶</span></span><div class="why">SIFT、ORB、HOG、角点检测</div></div></div>
+      <div class="item"><input type="checkbox"><div class="text"><span class="name">图像分割<span class="tag adv">进阶</span></span><div class="why">阈值分割、分水岭、GrabCut</div></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="icon">📷</span> 三、相机与成像系统</h2>
+    <p class="desc">视觉工程师不只是写算法，还要会搭系统。</p>
+    <div class="card">
+      <div class="item"><input type="checkbox"><div class="text"><span class="name">相机原理与选型<span class="tag core">核心</span></span><div class="why">面阵/线阵、分辨率、帧率、快门</div></div></div>
+      <div class="item"><input type="checkbox"><div class="text"><span class="name">镜头与光学<span class="tag core">核心</span></span><div class="why">焦距、视场角、景深、光圈、畸变</div></div></div>
+      <div class="item"><input type="checkbox"><div class="text"><span class="name">相机标定<span class="tag core">核心</span></span><div class="why">内参外参、张正友标定法、畸变校正</div></div></div>
+      <div class="item"><input type="checkbox"><div class="text"><span class="name">光源与打光<span class="tag adv">进阶</span></span><div class="why">环形光、背光、同轴光——打光决定成败</div></div></div>
+      <div class="item"><input type="checkbox"><div class="text"><span class="name">3D 成像<span class="tag adv">进阶</span></span><div class="why">结构光、线激光、双目立体视觉、ToF</div></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="icon">🤖</span> 四、机器学习与深度学习</h2>
+    <p class="desc">现代机器视觉的核心引擎。</p>
+    <div class="card">
+      <div class="item"><input type="checkbox"><div class="text"><span class="name">传统机器学习<span class="tag core">核心</span></span><div class="why">SVM、决策树、聚类、PCA 降维</div></div></div>
+      <div class="item"><input type="checkbox"><div class="text"><span class="name">神经网络基础<span class="tag core">核心</span></span><div class="why">感知机、全连接、激活函数、损失函数</div></div></div>
+      <div class="item"><input type="checkbox"><div class="text"><span class="name">卷积神经网络 CNN<span class="tag core">核心</span></span><div class="why">卷积、池化、ResNet、VGG 等经典结构</div></div></div>
+      <div class="item"><input type="checkbox"><div class="text"><span class="name">目标检测<span class="tag core">核心</span></span><div class="why">YOLO 系列、Faster R-CNN、SSD</div></div></div>
+      <div class="item"><input type="checkbox"><div class="text"><span class="name">图像分割网络<span class="tag adv">进阶</span></span><div class="why">U-Net、DeepLab、实例分割 Mask R-CNN</div></div></div>
+      <div class="item"><input type="checkbox"><div class="text"><span class="name">Vision Transformer<span class="tag adv">进阶</span></span><div class="why">ViT、Swin Transformer 等新范式</div></div></div>
+      <div class="item"><input type="checkbox"><div class="text"><span class="name">生成式与扩散模型<span class="tag opt">可选</span></span><div class="why">GAN、Stable Diffusion、缺陷样本生成</div></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="icon">🛠️</span> 五、框架与工具</h2>
+    <p class="desc">掌握工具链，才能把想法变成产品。</p>
+    <div class="card">
+      <div class="item"><input type="checkbox"><div class="text"><span class="name">OpenCV<span class="tag core">核心</span></span><div class="why">传统视觉的瑞士军刀</div></div></div>
+      <div class="item"><input type="checkbox"><div class="text"><span class="name">PyTorch / TensorFlow<span class="tag core">核心</span></span><div class="why">深度学习训练框架，PyTorch 更主流</div></div></div>
+      <div class="item"><input type="checkbox"><div class="text"><span class="name">数据标注工具<span class="tag core">核心</span></span><div class="why">LabelImg、LabelMe、CVAT</div></div></div>
+      <div class="item"><input type="checkbox"><div class="text"><span class="name">模型部署<span class="tag adv">进阶</span></span><div class="why">ONNX、TensorRT、OpenVINO、模型量化</div></div></div>
+      <div class="item"><input type="checkbox"><div class="text"><span class="name">工业视觉平台<span class="tag adv">进阶</span></span><div class="why">Halcon、VisionPro、MIL</div></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="icon">🏭</span> 六、工业应用与项目实战</h2>
+    <p class="desc">把知识落地为真正的生产力。</p>
+    <div class="card">
+      <div class="item"><input type="checkbox"><div class="text"><span class="name">测量与定位<span class="tag core">核心</span></span><div class="why">尺寸测量、对位贴合、机械臂引导</div></div></div>
+      <div class="item"><input type="checkbox"><div class="text"><span class="name">缺陷检测<span class="tag core">核心</span></span><div class="why">表面划痕、污点、缺料——工业视觉最大场景</div></div></div>
+      <div class="item"><input type="checkbox"><div class="text"><span class="name">OCR 文字识别<span class="tag adv">进阶</span></span><div class="why">字符识别、二维码/条形码读取</div></div></div>
+      <div class="item"><input type="checkbox"><div class="text"><span class="name">运动控制与通信<span class="tag adv">进阶</span></span><div class="why">PLC、串口、TCP/IP、触发拍照</div></div></div>
+      <div class="item"><input type="checkbox"><div class="text"><span class="name">完整项目实战<span class="tag core">核心</span></span><div class="why">从打光、采集、算法到部署的端到端项目</div></div></div>
+    </div>
+  </section>
+
+  <footer>
+    提示：建议按顺序学习，数学基础打牢后图像处理会轻松很多，核心标签优先掌握。
+  </footer>
+</div>
+
+<script>
+(function () {
+  const KEY = 'mv-checklist-v1';
+  const items = document.querySelectorAll('.item input[type="checkbox"]');
+  const doneCount = document.getElementById('done-count');
+  const totalCount = document.getElementById('total-count');
+  const barFill = document.getElementById('bar-fill');
+  const total = items.length;
+
+  // 恢复进度
+  const saved = JSON.parse(localStorage.getItem(KEY) || '[]');
+  items.forEach((cb, i) => {
+    cb.checked = saved[i] === true;
+    updateDoneClass(cb);
+  });
+
+  function updateDoneClass(cb) {
+    cb.closest('.item').classList.toggle('done', cb.checked);
+  }
+
+  function update() {
+    let n = 0;
+    items.forEach(cb => { if (cb.checked) n++; });
+    doneCount.textContent = n;
+    totalCount.textContent = total;
+    const pct = total ? Math.round(n / total * 100) : 0;
+    barFill.style.width = pct + '%';
+    const state = [];
+    items.forEach(cb => state.push(cb.checked));
+    localStorage.setItem(KEY, JSON.stringify(state));
+  }
+
+  items.forEach(cb => {
+    cb.addEventListener('change', () => {
+      updateDoneClass(cb);
+      update();
+    });
+  });
+
+  window.resetProgress = function () {
+    if (!confirm('确定要重置所有进度吗？')) return;
+    items.forEach(cb => {
+      cb.checked = false;
+      updateDoneClass(cb);
+    });
+    update();
+  };
+
+  update();
+})();
+</script>
+</body>
+</html>
